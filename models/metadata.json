@@ -1,0 +1,162 @@
+{
+  "best_model_name": "Stacking",
+  "threshold": 0.15,
+  "feature_names": [
+    "age",
+    "avg_glucose_level",
+    "bmi",
+    "age_glucose",
+    "age_bmi",
+    "age_hypertension",
+    "glucose_bmi",
+    "risk_count",
+    "gender",
+    "ever_married",
+    "work_type",
+    "Residence_type",
+    "smoking_status",
+    "hypertension",
+    "heart_disease"
+  ],
+  "base_features": [
+    "age",
+    "avg_glucose_level",
+    "bmi",
+    "gender",
+    "ever_married",
+    "work_type",
+    "Residence_type",
+    "smoking_status",
+    "hypertension",
+    "heart_disease"
+  ],
+  "numerical_features": [
+    "age",
+    "avg_glucose_level",
+    "bmi"
+  ],
+  "categorical_features": [
+    "gender",
+    "ever_married",
+    "work_type",
+    "Residence_type",
+    "smoking_status"
+  ],
+  "binary_features": [
+    "hypertension",
+    "heart_disease"
+  ],
+  "metrics": {
+    "Random Forest": {
+      "CV_ROC_AUC": 0.9787,
+      "Test_Balanced_Accuracy": 0.6707,
+      "ROC-AUC": 0.8402,
+      "Average_Precision": 0.3762,
+      "Recall": 0.4333,
+      "Precision": 0.3852,
+      "F1": 0.4078,
+      "Accuracy": 0.8523,
+      "Composite_Score": 0.6436,
+      "Best Params": {
+        "n_estimators": 400,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": "log2",
+        "max_depth": null
+      }
+    },
+    "HistGradientBoosting": {
+      "CV_ROC_AUC": 0.9831,
+      "Test_Balanced_Accuracy": 0.5976,
+      "ROC-AUC": 0.8313,
+      "Average_Precision": 0.3945,
+      "Recall": 0.2417,
+      "Precision": 0.4085,
+      "F1": 0.3037,
+      "Accuracy": 0.8699,
+      "Composite_Score": 0.5487,
+      "Best Params": {
+        "min_samples_leaf": 30,
+        "max_leaf_nodes": null,
+        "max_depth": null,
+        "learning_rate": 0.1,
+        "l2_regularization": 0.5
+      }
+    },
+    "XGBoost": {
+      "CV_ROC_AUC": 0.9836,
+      "Test_Balanced_Accuracy": 0.6051,
+      "ROC-AUC": 0.8322,
+      "Average_Precision": 0.3927,
+      "Recall": 0.2667,
+      "Precision": 0.3855,
+      "F1": 0.3153,
+      "Accuracy": 0.864,
+      "Composite_Score": 0.5606,
+      "Best Params": {
+        "subsample": 0.6,
+        "scale_pos_weight": 7,
+        "reg_lambda": 1,
+        "reg_alpha": 0.1,
+        "n_estimators": 400,
+        "min_child_weight": 1,
+        "max_depth": 7,
+        "learning_rate": 0.03,
+        "gamma": 0,
+        "colsample_bytree": 0.8
+      }
+    },
+    "LightGBM": {
+      "CV_ROC_AUC": 0.9845,
+      "Test_Balanced_Accuracy": 0.5825,
+      "ROC-AUC": 0.8296,
+      "Average_Precision": 0.3687,
+      "Recall": 0.2083,
+      "Precision": 0.3906,
+      "F1": 0.2717,
+      "Accuracy": 0.8689,
+      "Composite_Score": 0.5317,
+      "Best Params": {
+        "subsample": 0.6,
+        "reg_lambda": 0.1,
+        "reg_alpha": 0.01,
+        "num_leaves": 127,
+        "n_estimators": 400,
+        "min_child_samples": 20,
+        "max_depth": -1,
+        "learning_rate": 0.03,
+        "colsample_bytree": 1.0
+      }
+    },
+    "Ensemble": {
+      "CV_ROC_AUC": 0.0,
+      "Test_Balanced_Accuracy": 0.6062,
+      "ROC-AUC": 0.8361,
+      "Average_Precision": 0.397,
+      "Recall": 0.2667,
+      "Precision": 0.3951,
+      "F1": 0.3184,
+      "Accuracy": 0.8659,
+      "Composite_Score": 0.5624,
+      "Best Params": "N/A"
+    },
+    "Stacking": {
+      "CV_ROC_AUC": 0.0,
+      "Test_Balanced_Accuracy": 0.7949,
+      "ROC-AUC": 0.8477,
+      "Average_Precision": 0.3791,
+      "Recall": 0.7583,
+      "Precision": 0.3745,
+      "F1": 0.5014,
+      "Accuracy": 0.8229,
+      "Composite_Score": 0.6549,
+      "Best Params": "N/A"
+    }
+  },
+  "model_type": "Stacking",
+  "training_date": "2026-04-26T14:22:54.187050",
+  "preprocessing_steps": "StrokeFeatureEngineer + ColumnTransformer + CalibratedClassifierCV(isotonic)",
+  "smote_k_neighbors": 7,
+  "cv_folds": 5,
+  "search_n_iter": 80
+}

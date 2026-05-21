@@ -1,0 +1,53 @@
+# ── Environment & Secrets ─────────────────────────────────────────────
+.env
+*.env
+.env.*
+!.env.example
+
+# ── Python ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual Environments ───────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Logs & Temp ────────────────────────────────────────────────────────
+*.log
+app_run.log
+/tmp/
+
+# ── Model Artifacts (large binaries — use Git LFS or regenerate) ───────
+models/*.pkl
+models/*.joblib
+
+# ── Data (may contain PII) ─────────────────────────────────────────────
+data/raw/
+data/*.csv
+
+# ── Notebooks Checkpoints ─────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Testing ───────────────────────────────────────────────────────────
+.pytest_cache/
+pytest.log
+.coverage
+htmlcov/
+
+# ── IDE / OS ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# ── Streamlit Cache ───────────────────────────────────────────────────
+.streamlit/secrets.toml
